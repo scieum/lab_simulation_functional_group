@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>탄소 화합물의 작용기에 따른 성질 탐구하기</title>
+  <style>
+    @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css");
+
+    :root {
+      /* 화사하고 가독성 높은 라이트 모드 테마 설정 */
+      --bg: #f4f7fa;
+      --panel: #ffffff;
+      --panel-light: #f8fafc;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --soft: #f0f4f8;
+      --primary: #2563eb;
+      --primary-glow: rgba(37, 99, 235, 0.15);
+      --primary2: #eff6ff;
+      
+      /* 원소별 입체 교구 색상 */
+      --carbon: #334155;
+      --oxygen: #ea580c;
+      --hydrogen: #ffffff;
+      --highlight: #22c55e; /* 작용기 강조용 선명한 그린 마커 */
+      
+      --ok: #16a34a;
+      --ok2: #f0fdf4;
+      --warn: #d97706;
+      --warn2: #fffbeb;
+      --bad: #dc2626;
+      --bad2: #fef2f2;
+      
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top left, #ebf1fa 0%, var(--bg) 60%);
+      color: var(--ink);
+    }
+
+    header { max-width: 1200px; margin: 0 auto; padding: 35px 20px 10px; }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #e2ecf7 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+h1 {
+  margin: 0;
+  font-size: clamp(24px, 3.8vw, 36px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #1e3a8a;
+  text-align: center;
+}
+
+    main { max-width: 1200px; margin: 0 auto; padding: 0 20px 60px; }
+    
+    /* 탭 내비게이션 바 */
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 100;
+      padding: 16px 0;
+      background: linear-gradient(180deg, var(--bg) 80%, rgba(244,246,250,0) 100%);
+    }
+    .tabBtn {
+      border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+      padding: 11px 20px; border-radius: 999px; font-weight: 700; cursor: pointer;
+      font-size: 14px; transition: all 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+    .tabBtn:hover { color: var(--ink); background: var(--panel-light); border-color: #cbd5e1; }
+    .tabBtn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 8px 16px var(--primary-glow); }
+
+    .section { display: none; animation: fade 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .card h2, .card h3 { margin: 0 0 14px; letter-spacing: -0.03em; font-weight: 700; }
+    .card h2 { font-size: 20px; color: #0f172a; border-bottom: 2px solid var(--soft); padding-bottom: 10px; }
+    .card h3 { font-size: 15px; color: var(--primary); margin-top: 15px; }
+    .small { font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+    .controlBlock { background: var(--panel-light); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .controlTitle { font-size: 12.5px; font-weight: 800; color: #475569; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .btnGroup { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 6px; }
+    
+    .choice {
+      border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 4px; text-align: center;
+      cursor: pointer; font-size: 13px; font-weight: 700; color: #334155; transition: all 0.15s;
+    }
+    .choice:hover { background: var(--panel-light); border-color: #cbd5e1; }
+    .choice.active { background: var(--primary2); color: var(--primary); border-color: #93c5fd; font-weight: 800; }
+
+    .toggleRow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .toggle {
+      display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel);
+      border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; color: #334155;
+    }
+    .toggle input { accent-color: var(--primary); cursor: pointer; }
+
+    .moleculePanel { display: flex; flex-direction: column; gap: 18px; }
+    .nameBox { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--soft); padding-bottom: 12px; }
+    .molName { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #0f172a; }
+    .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 5px 12px; background: var(--primary2); color: var(--primary); font-weight: 700; font-size: 12.5px; border: 1px solid #bfdbfe; }
+
+    .formulaGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .formulaBox { border: 1px solid var(--line); background: var(--panel-light); border-radius: 12px; padding: 12px; }
+    .formulaLabel { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
+    .formulaText { font-size: 22px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: #0f172a; }
+    sub { font-size: 0.65em; bottom: -0.2em; }
+
+    /* 모형 드로잉 공간 */
+    .modelWrap {
+      border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(circle at center, #ffffff 0%, #f8fafc 100%);
+      min-height: 310px; padding: 15px; display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .modelNote { position: absolute; left: 14px; top: 12px; color: var(--muted); font-size: 11px; font-weight: 700; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; z-index: 10; }
+    
+    .structureSvg { width: 100%; max-width: 720px; min-width: 0; height: auto; display: block; overflow: visible; }
+    .bond { stroke: #475569; stroke-width: 4.5; stroke-linecap: round; }
+    .bond.double { stroke-width: 3; stroke: #475569; }
+    .atomCircle { stroke-width: 2; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.06)); cursor: pointer; transition: all 0.15s; }
+    .atomCircle:hover { transform: scale(1.06); }
+    .atomText { font-family: 'JetBrains Mono', system-ui, sans-serif; font-weight: 800; font-size: 15px; dominant-baseline: middle; text-anchor: middle; pointer-events: none; }
+    .atomC { fill: var(--carbon); stroke: #1e293b; }
+    .atomO { fill: var(--oxygen); stroke: #c2410c; }
+    .atomH { fill: var(--hydrogen); stroke: #cbd5e1; }
+    
+    /* 하이라이트 점선 링 마커 */
+    .funcHalo { fill: none; stroke: var(--highlight); stroke-width: 2.2; stroke-dasharray: 5 4; opacity: 0.9; filter: drop-shadow(0 2px 4px rgba(34,197,94,0.2)); }
+
+    .infoGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .infoBox { border: 1px solid var(--line); border-radius: 12px; background: var(--panel-light); padding: 14px; }
+    .infoTitle { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 700; color: #334155; }
+    .chip.red { background: var(--bad2); border-color: rgba(220,38,38,0.15); color: #dc2626; }
+    .chip.green { background: var(--ok2); border-color: rgba(22,163,74,0.15); color: var(--ok); }
+    .chip.warn { background: var(--warn2); border-color: rgba(217,119,6,0.15); color: var(--warn); }
+    
+    .hintBox { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px; min-height: 65px; line-height: 1.5; color: #334155; font-size: 13px; }
+    .valenceTable { display: flex; flex-direction: column; gap: 6px; }
+    .valenceRow { display: grid; grid-template-columns: 75px 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+    .status { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space:nowrap; }
+    .status.ok { background: var(--ok2); color: var(--ok); border: 1px solid rgba(22,163,74,0.15); }
+
+    .propertyGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .propertyCard { border: 1px solid var(--line); border-radius: 12px; background: var(--panel-light); padding: 12px; line-height: 1.4; }
+    .propertyCard b { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    .propertyCard span { font-size: 12px; color: #475569; }
+    .dataValue { font-size: 20px; font-weight: 800; color: #0f172a; font-family: 'JetBrains Mono', monospace; }
+
+    /* 활동 제목과 학생 안내문: 제목만 중앙 정렬하고 본문은 왼쪽 정렬 유지 */
+    .activityHeader { text-align: center; margin: 8px 0 18px; padding: 18px 20px; }
+    .activityHeader h2 { margin: 0 0 7px; color: #1e3a8a; font-size: clamp(21px, 3vw, 28px); letter-spacing: -0.035em; }
+    .activityHeader p { margin: 0 auto; max-width: 760px; color: #475569; font-size: 14px; line-height: 1.65; }
+    .propertySheet { border: 1px solid #bfdbfe; background: #f8fbff; border-radius: 14px; padding: 16px; }
+    .propertySheet[hidden] { display: none; }
+    .propertySheetHead { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:12px; }
+    .propertySheetHead h3 { margin:0; color:#1e3a8a; font-size:17px; }
+    .propertyDetailGrid { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+    .propertyDetail { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; min-height:74px; }
+    .propertyDetail b { display:block; color:var(--muted); font-size:11px; margin-bottom:5px; }
+    .propertyDetail span { font-size:13px; line-height:1.45; color:#334155; }
+    .specialChemNote { grid-column:span 4; border-color:#fed7aa; background:linear-gradient(135deg,#fffaf0,#fff7ed); }
+    .specialChemNote b { color:#c2410c; }
+    .approxNote { margin-top:10px; color:#64748b; font-size:11.5px; line-height:1.5; }
+    .modelWrap.clickable { cursor:pointer; }
+    .modelWrap.clickable:focus-visible { outline:3px solid #93c5fd; outline-offset:3px; }
+
+    /* 비교 탐구 보드 */
+    .compareGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .moleculeMiniList { display: flex; flex-direction: column; gap: 8px; }
+    .miniCard { border: 1px solid var(--line); border-radius: 12px; background: var(--panel-light); padding: 14px; display: grid; gap: 6px; cursor: pointer; transition: all 0.15s; }
+    .miniCard:hover { transform: translateY(-1px); border-color: #cbd5e1; background: #fff; }
+    .miniCard.selected { background: var(--primary2); border-color: #93c5fd; }
+    .miniTop { display: flex; justify-content: space-between; align-items: center; }
+    .miniName { font-weight: 700; color: #0f172a; font-size: 14.5px; }
+    .miniFormula { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--primary); }
+    .propLine { display: grid; grid-template-columns: 65px 1fr; gap: 8px; align-items: center; font-size: 12.5px; }
+    .barTrack { height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .barFill { height: 100%; border-radius: 999px; background: var(--primary); }
+    .solubilityPill { display: inline-flex; width: max-content; border-radius: 5px; padding: 3px 6px; background: var(--ok2); color: var(--ok); border: 1px solid rgba(22,163,74,0.1); font-weight: 700; font-size: 11px; }
+    .solBarFill { height:100%; border-radius:999px; background:#16a34a; }
+    .trendPanel { margin-top:14px; border:1px solid #bfdbfe; border-radius:12px; background:#f8fbff; padding:14px; line-height:1.6; font-size:13px; color:#334155; }
+    .trendPanel[hidden] { display:none; }
+    .sentenceBuilder { display:grid; grid-template-columns:1fr; gap:12px; align-items:stretch; margin-top:14px; }
+    .sentenceQuestion { border:1px solid var(--line); border-radius:12px; background:#fff; padding:12px; }
+    .sentenceQuestionTitle { color:var(--muted); font-size:12px; font-weight:800; margin-bottom:6px; }
+    .sentenceQuestionText { color:#0f172a; font-size:14px; font-weight:750; line-height:1.45; margin-bottom:10px; }
+    .answerChoiceGroup { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+    .trendAnswerBtn {
+      border:1px solid var(--line); background:var(--panel-light); border-radius:10px; padding:10px 12px;
+      color:#334155; cursor:pointer; font:inherit; font-size:13px; font-weight:750; transition:all .15s;
+    }
+    .trendAnswerBtn:hover { background:#fff; border-color:#cbd5e1; }
+    .trendAnswerBtn.active { background:var(--primary2); border-color:var(--primary); color:var(--primary); box-shadow:0 4px 10px var(--primary-glow); }
+    .sentenceBuilder .primaryBtn { justify-self:start; }
+    
+    .selectRow { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+    .selectChip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; color: #475569; transition: all 0.15s; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+    .selectChip.active { background: var(--primary2); border-color: var(--primary); color: var(--primary); }
+
+    /* 추론 문제 그리드 */
+    .quizBox { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; }
+    .mysteryCard { border: 1px solid var(--line); background: var(--panel); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .secret { filter: blur(5px); user-select: none; transition: filter 0.25s ease; }
+    .revealed { filter: none; }
+    
+    .answerGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .answerBtn { border: 1px solid var(--line); background: var(--panel-light); border-radius: 8px; padding: 11px 2px; font-weight: 700; font-size: 12.5px; cursor: pointer; color: #334155; transition: all 0.15s; }
+    .answerBtn.correct { background: var(--ok2); border-color: var(--ok); color: var(--ok); font-weight: 800; }
+    .answerBtn.wrong { background: var(--bad2); border-color: var(--bad); color: #dc2626; }
+    
+    .clueGrid { display: grid; grid-template-columns: 1fr; gap: 5px; margin-bottom: 10px; }
+    .clueBtn { border: 1px solid var(--line); background: var(--panel-light); border-radius: 8px; padding: 10px 12px; font-weight: 600; font-size: 12.5px; cursor: pointer; color: #475569; text-align: left; transition: all 0.15s; }
+    .clueBtn.active { background: #f0f6ff; border-color: #a7c4fa; color: var(--primary); }
+    .clueBtn.good { background: var(--ok2); border-color: var(--ok); color: var(--ok); }
+    .clueBtn.bad { background: var(--bad2); border-color: var(--bad); color: #dc2626; }
+    
+    .feedback { border-radius: 12px; padding: 12px; border: 1px solid var(--line); background: var(--panel-light); color: #334155; line-height: 1.55; font-size: 13px; min-height: 50px; margin-top: 12px; }
+    .evidenceList { display:grid; gap:7px; }
+    .evidenceBtn { border:1px solid var(--line); border-radius:10px; background:#fff; padding:11px 12px; text-align:left; cursor:pointer; color:#334155; font-size:13px; line-height:1.45; }
+    .evidenceBtn strong { color:var(--primary); display:block; margin-bottom:2px; }
+    .evidenceBtn.revealed { background:#f0f6ff; border-color:#93c5fd; }
+    .mysteryMask { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, rgba(248,250,252,.96), rgba(239,246,255,.94)); z-index:8; color:#475569; text-align:center; padding:24px; line-height:1.55; }
+    .choicePending { background:#eff6ff !important; border-color:#60a5fa !important; color:#1d4ed8 !important; }
+
+    /* 드래그앤드롭 보드 */
+    .lifeGrid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: start; }
+    .itemBank { display: flex; flex-direction: column; gap: 8px; }
+    .dropGrid { display: flex; flex-direction: column; gap: 12px; }
+    .lifeItem { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 12px; cursor: grab; box-shadow: 0 2px 8px rgba(0,0,0,0.02); transition: transform 0.15s; }
+    .lifeItem:active { cursor: grabbing; }
+    .lifeItem strong { display: block; margin-bottom: 3px; color: #0f172a; font-size: 13.5px; }
+    .lifeItem span { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    
+    .dropZone { border: 2px dashed #cbd5e1; background: var(--panel-light); border-radius: 14px; min-height: 105px; padding: 12px; transition: all 0.15s; }
+    .dropZone h3 { font-size: 13.5px; margin: 0 0 8px; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .dropZone.over { border-color: var(--primary); background: #f0f6ff; }
+    .placed { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 7px 10px; margin-top: 5px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; color: #0f172a; box-shadow: 0 1px 3px rgba(0,0,0,0.01); }
+    .placed button { border: 0; background: var(--panel-light); color: var(--muted); border-radius: 999px; padding: 1px 6px; cursor: pointer; font-size: 11px; }
+
+    .actionRow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .primaryBtn, .ghostBtn { border: 0; border-radius: 8px; padding: 11px 18px; font-weight: 700; font-size: 13px; cursor: pointer; transition: all 0.15s; }
+    .primaryBtn { background: var(--primary); color: #fff; box-shadow: 0 4px 10px var(--primary-glow); }
+    .primaryBtn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(37,99,235,0.3); }
+    .ghostBtn { background: var(--panel-light); color: #334155; border: 1px solid var(--line); }
+    .ghostBtn:hover { background: #e2e8f0; }
+    .resultBox { margin-top: 12px; border-radius: 12px; padding: 12px; border: 1px solid var(--line); background: var(--panel-light); line-height: 1.55; color: #334155; font-size: 13px; }
+
+
+    .statementGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .statementBtn {
+      border: 1px solid var(--line); background: var(--panel-light); border-radius: 12px; padding: 12px;
+      font-weight: 650; font-size: 13px; cursor: pointer; color: #334155; text-align: left; line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .statementBtn.active { background: #f0f6ff; border-color: #a7c4fa; color: var(--primary); }
+    .statementBtn.good { background: var(--ok2); border-color: var(--ok); color: var(--ok); }
+    .statementBtn.bad { background: var(--bad2); border-color: var(--bad); color: var(--bad); }
+    .statementBtn.missed { background: var(--warn2); border-color: var(--warn); color: var(--warn); }
+    .inquirySteps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px; }
+    .stepCard { border: 1px solid var(--line); border-radius: 12px; background: var(--panel-light); padding: 12px; font-size: 12.5px; color: #475569; line-height: 1.5; }
+    .stepCard b { display: block; color: #0f172a; margin-bottom: 4px; }
+
+    /* 학습 몰입도를 높이는 시각 디자인 보강 */
+    :root {
+      --bg: #f5f6ff;
+      --panel-light: #f8f9ff;
+      --line: #e4e7f4;
+      --primary: #5b5bd6;
+      --primary2: #eef0ff;
+      --primary-glow: rgba(91, 91, 214, 0.22);
+      --highlight: #10b981;
+      --radius: 20px;
+      --shadow: 0 16px 40px rgba(48, 54, 112, 0.09);
+    }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(129,140,248,.20), transparent 27%),
+        radial-gradient(circle at 93% 17%, rgba(45,212,191,.14), transparent 24%),
+        linear-gradient(180deg, #f8f9ff 0%, #f3f6fb 55%, #f8fafc 100%);
+    }
+    header { padding-top: 26px; }
+    .hero {
+      min-height: 220px;
+      padding: 38px 44px;
+      color: #fff;
+      border: 0;
+      border-radius: 30px;
+      background: linear-gradient(128deg, #312e81 0%, #5b5bd6 54%, #0f9f98 125%);
+      box-shadow: 0 24px 55px rgba(49,46,129,.24);
+      isolation: isolate;
+    }
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.22);
+      z-index: -1;
+    }
+    .hero::before { width: 270px; height: 270px; right: -72px; top: -118px; box-shadow: inset 0 0 50px rgba(255,255,255,.06); }
+    .hero::after { width: 90px; height: 90px; left: 6%; bottom: -46px; background: rgba(255,255,255,.07); }
+    .heroContent { position: relative; z-index: 1; text-align: center; }
+    .heroEyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      margin-bottom: 12px; padding: 7px 13px; border-radius: 999px;
+      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
+      font-size: 12px; font-weight: 800; letter-spacing: .03em;
+    }
+    h1 { color: #fff; text-shadow: 0 2px 15px rgba(17,24,39,.18); }
+    .heroSub { margin: 10px auto 0; max-width: 680px; color: rgba(255,255,255,.84); font-size: 14px; line-height: 1.6; }
+    .heroJourney { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .journeyStep { padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; font-weight: 750; }
+    .journeyArrow { align-self: center; color: rgba(255,255,255,.55); font-weight: 900; }
+
+    .tabs {
+      top: 8px; margin: 14px 0 22px; padding: 8px;
+      border: 1px solid rgba(226,232,240,.92); border-radius: 18px;
+      background: rgba(255,255,255,.84); backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(51,65,85,.08);
+    }
+    .tabBtn { flex: 1 1 210px; border: 0; border-radius: 12px; padding: 12px 14px; background: transparent; }
+    .tabBtn:hover { background: #f1f3ff; color: #4338ca; }
+    .tabBtn.active { background: linear-gradient(135deg, #5b5bd6, #7474e8); box-shadow: 0 8px 20px rgba(91,91,214,.28); transform: translateY(-1px); }
+
+    .activityHeader {
+      position: relative; overflow: hidden; margin-bottom: 22px; padding: 22px 24px;
+      border: 1px solid #e4e7f4; border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(239,242,255,.92));
+      box-shadow: 0 12px 32px rgba(75,85,140,.07);
+    }
+    .activityHeader::after { content:''; position:absolute; width:120px; height:120px; right:-55px; top:-60px; border-radius:50%; background:rgba(99,102,241,.10); }
+    .activityKicker { display:inline-flex; align-items:center; gap:6px; margin-bottom:8px; padding:5px 10px; border-radius:999px; background:#eef0ff; color:#514bc4; font-size:11.5px; font-weight:850; }
+    .activityHeader h2 { color: #302e77; }
+    #compare .activityKicker { background:#ecfdf5; color:#047857; }
+    #mystery .activityKicker { background:#fff7ed; color:#c2410c; }
+    #life .activityKicker { background:#fdf2f8; color:#be185d; }
+
+    .card { border-color: rgba(226,232,240,.9); box-shadow: var(--shadow); transition: box-shadow .22s ease, transform .22s ease; }
+    .card:hover { box-shadow: 0 20px 48px rgba(48,54,112,.12); }
+    .card h2 { color:#302e77; border-bottom-color:#eef0ff; }
+    .controlBlock { border-color:#e6e8f5; background:linear-gradient(145deg,#fafbff,#f4f6ff); }
+    .choice, .answerBtn, .selectChip { transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
+    .choice:hover, .answerBtn:hover, .selectChip:hover { transform: translateY(-1px); box-shadow:0 5px 13px rgba(75,85,140,.10); }
+    .choice.active, .selectChip.active, .choicePending { background:linear-gradient(135deg,#eef0ff,#e6ecff) !important; color:#4f46c7 !important; border-color:#a5b4fc !important; }
+
+    .moleculePanel { border-top: 5px solid #7777e8; }
+    .formulaBox { background:linear-gradient(145deg,#fbfcff,#f5f7ff); border-color:#e5e8f7; }
+    .formulaText { color:#312e81; }
+    .modelWrap {
+      border-color:#dfe4f3;
+      background-color:#fbfcff;
+      background-image:
+        linear-gradient(rgba(99,102,241,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,102,241,.045) 1px, transparent 1px),
+        radial-gradient(circle at center, #fff 0%, rgba(244,247,255,.82) 100%);
+      background-size: 24px 24px, 24px 24px, auto;
+      box-shadow: inset 0 0 35px rgba(99,102,241,.05);
+    }
+    .modelNote { color:#514bc4; border-color:#dfe3ff; background:rgba(255,255,255,.92); }
+    .atomCircle { filter:drop-shadow(0 5px 8px rgba(30,41,59,.17)); }
+    .propertyCard { position:relative; overflow:hidden; border-color:#e7e9f5; background:#fff; }
+    .propertyCard::before { content:''; position:absolute; left:0; right:0; top:0; height:3px; background:#818cf8; }
+    .propertyCard:nth-child(2)::before { background:#2dd4bf; }
+    .propertyCard:nth-child(3)::before { background:#fb923c; }
+    .propertySheet, .trendPanel { border-color:#cfd5ff; background:linear-gradient(145deg,#fbfcff,#f1f4ff); }
+    .miniCard { border-left:4px solid #a5b4fc; background:#fbfcff; }
+    .miniCard:hover { transform:translateY(-2px); border-color:#7777e8; }
+    .stepCard { position:relative; background:linear-gradient(145deg,#fff,#f7f8ff); border-color:#e6e8f5; }
+    .evidenceBtn { position:relative; padding-left:15px; border-color:#e6e8f5; transition:all .18s ease; }
+    .evidenceBtn:hover { transform:translateX(3px); border-color:#a5b4fc; box-shadow:0 6px 16px rgba(75,85,140,.08); }
+    .evidenceBtn strong::before { content:'✦'; margin-right:6px; color:#f59e0b; }
+    .evidenceBtn.revealed { background:linear-gradient(135deg,#f1f4ff,#eefbf8); border-color:#a5b4fc; }
+    .clueNotice { margin:0 0 9px; padding:10px 12px; border-radius:10px; background:#fffbeb; border:1px solid #fde68a; color:#854d0e; font-size:11.5px; line-height:1.55; }
+    .mysteryMask { border-radius:15px; background:linear-gradient(135deg,rgba(245,247,255,.98),rgba(237,245,255,.97)); color:#403d77; font-weight:700; }
+    .mysteryMask[hidden] { display:none !important; }
+    .mysteryCard.solved .modelWrap { border-color:#6ee7b7; box-shadow:0 0 0 4px rgba(16,185,129,.10), inset 0 0 35px rgba(16,185,129,.06); }
+    .mysteryCard.solved #mysteryModel { animation: moleculeReveal .5s ease both; }
+    .solvedReview { margin-top:14px; padding:14px; border:1px solid #6ee7b7; border-radius:16px; background:linear-gradient(145deg,#f0fdf9,#f7fffc); }
+    .solvedReview[hidden] { display:none !important; }
+    .solvedReviewTitle { display:flex; align-items:center; gap:7px; margin-bottom:8px; color:#047857; font-weight:850; font-size:14px; }
+    .solvedReviewTitle::before { content:'✓'; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#10b981; color:#fff; font-size:12px; }
+    #solvedModel { min-height:220px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:12px; background:rgba(255,255,255,.72); }
+    #solvedModel .structureSvg { animation:moleculeReveal .5s ease both; }
+    @keyframes moleculeReveal { from{opacity:0;transform:scale(.94)} to{opacity:1;transform:scale(1)} }
+    .feedback, .resultBox { border-color:#e4e7f4; background:linear-gradient(145deg,#fbfcff,#f7f8fc); }
+    .primaryBtn { border-radius:11px; background:linear-gradient(135deg,#5b5bd6,#7474e8); box-shadow:0 7px 17px rgba(91,91,214,.24); }
+    .ghostBtn { border-radius:11px; background:#f7f8ff; border-color:#dfe3f3; color:#454374; }
+    .dropZone { border-color:#cfd5e6; background:linear-gradient(145deg,#fbfcff,#f7f9fd); }
+    :focus-visible { outline:3px solid rgba(99,102,241,.38); outline-offset:3px; }
+
+    /* =========================================
+       통합 UI/UX 디자인 시스템
+       ========================================= */
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg-color: #f8fafc;
+      --text-main: #334155;
+      --text-sub: #64748b;
+      --border-color: #e2e8f0;
+      --panel-bg: rgba(255, 255, 255, 0.95);
+      --bg: var(--bg-color);
+      --panel: var(--panel-bg);
+      --panel-light: #f8fafc;
+      --ink: var(--text-main);
+      --muted: var(--text-sub);
+      --line: var(--border-color);
+      --primary: var(--primary-color);
+      --primary2: #eef2ff;
+      --primary-glow: rgba(79, 70, 229, 0.18);
+      --radius: 1.25rem;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background:
+        linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      color: var(--text-main);
+      touch-action: pan-y;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .ui-panel,
+    .card,
+    .activityHeader,
+    .propertySheet,
+    .trendPanel,
+    .feedback,
+    .resultBox,
+    .controlBlock,
+    .formulaBox,
+    .propertyCard,
+    .infoBox,
+    .sentenceQuestion,
+    .solvedReview {
+      background: var(--panel-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .card,
+    .activityHeader {
+      padding: 1.25rem;
+    }
+
+    .card:hover,
+    .miniCard:hover {
+      box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.16);
+    }
+
+    .canvas-container,
+    .modelWrap {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      border: 1px solid #cbd5e1;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.02);
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas {
+      display: block;
+      outline: none;
+    }
+
+    .btn-press,
+    .primaryBtn,
+    .ghostBtn,
+    .tabBtn,
+    .choice,
+    .answerBtn,
+    .selectChip,
+    .statementBtn,
+    .trendAnswerBtn,
+    .evidenceBtn,
+    .miniCard,
+    .lifeItem {
+      transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-press:active,
+    .primaryBtn:active,
+    .ghostBtn:active,
+    .tabBtn:active,
+    .choice:active,
+    .answerBtn:active,
+    .selectChip:active,
+    .statementBtn:active,
+    .trendAnswerBtn:active,
+    .evidenceBtn:active,
+    .miniCard:active {
+      transform: scale(0.96);
+    }
+
+    .primaryBtn,
+    .tabBtn.active {
+      background: var(--primary-color);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.22);
+    }
+
+    .primaryBtn:hover,
+    .tabBtn.active:hover {
+      background: var(--primary-hover);
+    }
+
+    .ghostBtn,
+    .tabBtn,
+    .choice,
+    .answerBtn,
+    .selectChip,
+    .statementBtn,
+    .trendAnswerBtn {
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .choice.active,
+    .selectChip.active,
+    .trendAnswerBtn.active,
+    .statementBtn.active,
+    .choicePending {
+      background: #f1f5f9 !important;
+      border-color: #94a3b8 !important;
+      box-shadow: 0 0 0 1px #94a3b8;
+      color: var(--primary-hover) !important;
+    }
+
+    .selection-card {
+      cursor: pointer;
+      position: relative;
+      height: 100%;
+    }
+    .selection-card input[type="radio"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+    }
+    .selection-card .card-content {
+      height: 100%;
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-color);
+      background: white;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .selection-card input:checked + .card-content {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      box-shadow: 0 0 0 1px #94a3b8;
+    }
+    .selection-card input:checked + .card-content .indicator {
+      transform: scale(1.1);
+    }
+
+    .label-xs,
+    .controlTitle,
+    .formulaLabel,
+    .infoTitle,
+    .propertyCard b,
+    .propertyDetail b,
+    .sentenceQuestionTitle {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-sub);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .hidden-screen {
+      display: none !important;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar,
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide,
+    .tabs {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .draggable-item,
+    .lifeItem {
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .draggable-item:active,
+    .lifeItem:active {
+      cursor: grabbing;
+      transform: scale(1.05);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      z-index: 50;
+    }
+
+    .fade-in,
+    .section.active {
+      animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-enter {
+      animation: slideUp 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+    @keyframes slideUp {
+      from { transform: translate(-50%, 100%); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+
+    .animate-pulse-ring {
+      animation: pulse-ring 2s infinite;
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+    }
+
+    .bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.4;
+      animation: blob-float 7s infinite;
+      mix-blend-mode: multiply;
+    }
+    @keyframes blob-float {
+      0% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+    .delay-2000 { animation-delay: 2s; }
+    .delay-4000 { animation-delay: 4s; }
+
+    .hero {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      box-shadow: var(--shadow);
+    }
+    .hero::before,
+    .hero::after,
+    .activityHeader::after {
+      display: none;
+    }
+    h1 {
+      color: #1e293b;
+      text-shadow: none;
+    }
+    .heroEyebrow,
+    .journeyStep {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: var(--primary-hover);
+    }
+    .heroSub {
+      color: var(--text-sub);
+    }
+    .journeyArrow {
+      color: #94a3b8;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .footer-link {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      background: #fff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .footer-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+    .notion-icon {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    @media(max-width:900px){
+      .grid, .compareGrid, .quizBox, .lifeGrid { grid-template-columns: 1fr; }
+      .formulaGrid, .infoGrid, .propertyGrid, .statementGrid, .inquirySteps, .propertyDetailGrid { grid-template-columns: 1fr; }
+      .propertyDetail { grid-column:auto !important; }
+      .sentenceBuilder { grid-template-columns:1fr; }
+      .tabs { flex-wrap:nowrap; overflow-x:auto; padding-bottom:12px; }
+      .tabBtn { flex:0 0 auto; }
+      .card { padding:18px; }
+      .modelWrap { min-height:240px; padding:8px; overflow:hidden; }
+    }
+    @media(max-width:520px){
+      header, main { padding-left:12px; padding-right:12px; }
+      .hero { min-height:0; padding:28px 16px; border-radius:22px; }
+      .heroSub { font-size:13px; }
+      .heroJourney { gap:5px; }
+      .journeyStep { font-size:11px; padding:6px 9px; }
+      .journeyArrow { display:none; }
+      .activityHeader { padding:18px 14px; }
+      .btnGroup, .answerGrid { grid-template-columns:repeat(2,1fr); }
+      .nameBox { align-items:flex-start; gap:10px; }
+      .molName { font-size:21px; }
+      .modelNote { position:static; margin:8px; align-self:flex-start; }
+      .modelWrap { flex-direction:column; }
+      .footer-container { flex-wrap:wrap; text-align:center; padding-bottom:24px; }
+    }
+    @media(prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero">
+      <div class="heroContent">
+        <div class="heroEyebrow">⚗️ 2022 개정 교육과정 · 화학 반응의 세계</div>
+        <h1>탄소 화합물의 작용기에 따른 성질 탐구하기</h1>
+        <p class="heroSub">분자 속 작은 원자 배열을 단서로 삼아 구조를 관찰하고, 성질의 규칙성을 찾아 미지 분자까지 추론해봅시다.</p>
+        <div class="heroJourney" aria-label="탐구 흐름">
+          <span class="journeyStep">① 구조 관찰</span><span class="journeyArrow">→</span>
+          <span class="journeyStep">② 경향 비교</span><span class="journeyArrow">→</span>
+          <span class="journeyStep">③ 미지 분자 추론</span><span class="journeyArrow">→</span>
+          <span class="journeyStep">④ 생활 속 적용</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="탐구 단계">
+      <button class="tabBtn active" data-tab="build">1. 여러 탄소 화합물 탐구하기</button>
+      <button class="tabBtn" data-tab="compare">2. 작용기와 탄소수에 따른 규칙성 탐구하기</button>
+      <button class="tabBtn" data-tab="mystery">3. 미지 분자 추론하기</button>
+      <button class="tabBtn" data-tab="life">4. 생활 속 분류</button>
+    </nav>
+
+    <section id="build" class="section active">
+      <div class="activityHeader">
+        <div class="activityKicker">🔍 관찰 미션</div>
+        <h2>탐구활동 1. 분자 구조에서 작용기 찾기</h2>
+        <p>분자의 구조를 관찰하고 공통적으로 나타나는 원자 배열을 찾아보세요. 원자를 누르면 결합과 분자 모양에 관한 힌트를 확인할 수 있습니다.</p>
+      </div>
+      <div class="grid">
+        <aside class="card">
+          <h2>분자 조건 선택</h2>
+          <div class="controlBlock">
+            <div class="controlTitle">작용기 계열</div>
+            <div class="btnGroup" id="familyButtons"></div>
+          </div>
+          <div class="controlBlock">
+            <div class="controlTitle">탄소 수</div>
+            <div class="btnGroup" id="carbonButtons"></div>
+          </div>
+          <div class="controlBlock">
+            <div class="controlTitle">보기 설정</div>
+            <label class="toggle"><input type="checkbox" id="showH" checked /> 모든 수소 결합선 표시</label>
+            <label class="toggle"><input type="checkbox" id="showVsepr" checked /> 구조 힌트 표시</label>
+          </div>
+          <div class="small">분자식은 원자의 종류와 개수를, 시성식은 원자들이 어떤 작용기로 연결되어 있는지를 더 잘 보여준다.</div>
+        </aside>
+
+        <article class="card moleculePanel">
+          <div class="nameBox">
+            <div>
+              <div class="molName" id="molName">-</div>
+              <div class="small" id="molDesc">-</div>
+            </div>
+            <span class="badge" id="familyBadge">-</span>
+          </div>
+
+          <div class="formulaGrid">
+            <div class="formulaBox">
+              <div class="formulaLabel">분자식</div>
+              <div class="formulaText" id="molFormula">-</div>
+            </div>
+            <div class="formulaBox">
+              <div class="formulaLabel">시성식</div>
+              <div class="formulaText" id="molCondensed">-</div>
+            </div>
+          </div>
+
+          <div class="modelWrap clickable" id="modelWrap" tabindex="0" role="button" aria-label="분자 구조를 눌러 성질 카드 보기">
+            <div class="modelNote">VSEPR 기하 각도가 반영된 2D 결합 구조식</div>
+            <div id="model"></div>
+          </div>
+
+          <div class="actionRow" style="margin-top:-8px;">
+            <button class="primaryBtn" id="showPropertyCard">이 분자의 성질 카드 보기</button>
+            <span class="small" style="align-self:center;">구조 모형을 눌러도 열립니다.</span>
+          </div>
+
+          <div class="propertySheet" id="propertySheet" hidden aria-live="polite"></div>
+
+          <div class="propertyGrid" id="propertyGrid"></div>
+
+          <div class="infoGrid">
+            <div class="infoBox">
+              <div class="infoTitle">작용기 확인</div>
+              <div class="chips" id="functionalInfo"></div>
+            </div>
+            <div class="infoBox">
+              <div class="infoTitle">구조 힌트</div>
+              <div class="hintBox" id="vseprHint">원자를 선택하면 구조 힌트가 표시된다.</div>
+            </div>
+          </div>
+
+          <div class="infoBox">
+            <div class="infoTitle">원자가 확인</div>
+            <div class="valenceTable" id="valenceTable"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="compare" class="section">
+      <div class="activityHeader">
+        <div class="activityKicker">📊 비교 미션</div>
+        <h2>탐구활동 2. 구조와 성질 사이의 규칙성 찾기</h2>
+        <p>같은 작용기에서 탄소 수가 증가할 때 끓는점과 물에 대한 용해도가 어떻게 변하는지 비교하고, 그 이유를 분자 간 힘과 친수성·소수성으로 설명해보세요.</p>
+      </div>
+      <div class="compareGrid">
+        <div class="card">
+          <h2>작용기 고정: 탄소 수 비교</h2>
+          <div class="selectRow" id="compareFamilyButtons"></div>
+          <div class="small" style="margin-bottom:10px;">카드를 클릭해 끓는점이 가장 높을 것으로 예상되는 분자를 고른다.</div>
+          <div class="moleculeMiniList" id="sameFamilyList"></div>
+          <div class="resultBox" id="sameFamilyConclusion"></div>
+          <button class="ghostBtn" id="showSameFamilyTrend" style="margin-top:10px;">경향 해석 보기</button>
+          <div class="trendPanel" id="sameFamilyTrend" hidden></div>
+        </div>
+        <div class="card">
+          <h2>탄소 수 고정: 작용기 비교</h2>
+          <div class="selectRow" id="compareCarbonButtons"></div>
+          <div class="small" style="margin-bottom:10px;">카드를 클릭해 끓는점이 가장 높을 것으로 예상되는 작용기 계열을 고른다.</div>
+          <div class="moleculeMiniList" id="sameCarbonList"></div>
+          <div class="resultBox" id="sameCarbonConclusion"></div>
+          <button class="ghostBtn" id="showSameCarbonTrend" style="margin-top:10px;">작용기 비교 해석 보기</button>
+          <div class="trendPanel" id="sameCarbonTrend" hidden></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2>관찰 결과로 규칙성 찾기</h2>
+        <div class="inquirySteps">
+          <div class="stepCard"><b>1. 고정한 변인 확인</b>작용기를 고정했는지, 탄소 수를 고정했는지 먼저 확인한다.</div>
+          <div class="stepCard"><b>2. 달라진 성질 찾기</b>끓는점, 물 용해도, 작용기 구조 중 실제로 달라진 것을 찾는다.</div>
+          <div class="stepCard"><b>3. 근거 진술 선택</b>관찰 결과로 뒷받침되는 진술만 고른다.</div>
+        </div>
+        <div class="selectRow" id="compareInquiryModeButtons"></div>
+        <div class="statementGrid" id="statementGrid"></div>
+        <div class="actionRow">
+          <button class="primaryBtn" id="checkStatements">선택 확인</button>
+          <button class="ghostBtn" id="resetStatements">다시 선택</button>
+        </div>
+        <div class="resultBox" id="statementFeedback">비교 방식을 선택한 뒤, 관찰 결과로 뒷받침되는 진술을 모두 고르세요.</div>
+        <h3>나의 탐구 정리 문장</h3>
+        <div class="sentenceBuilder">
+          <input type="hidden" id="bpTrendSelect" value="">
+          <input type="hidden" id="solTrendSelect" value="">
+          <div class="sentenceQuestion">
+            <div class="sentenceQuestionTitle">질문 1</div>
+            <div class="sentenceQuestionText">탄소 수가 증가할 때 끓는점은?</div>
+            <div class="answerChoiceGroup" role="group" aria-label="끓는점 경향 선택">
+              <button type="button" class="trendAnswerBtn" data-target="bpTrendSelect" data-value="up" aria-pressed="false">대체로 증가한다</button>
+              <button type="button" class="trendAnswerBtn" data-target="bpTrendSelect" data-value="down" aria-pressed="false">대체로 감소한다</button>
+            </div>
+          </div>
+          <div class="sentenceQuestion">
+            <div class="sentenceQuestionTitle">질문 2</div>
+            <div class="sentenceQuestionText">탄소 수가 증가할 때 물 용해도는?</div>
+            <div class="answerChoiceGroup" role="group" aria-label="용해도 경향 선택">
+              <button type="button" class="trendAnswerBtn" data-target="solTrendSelect" data-value="down" aria-pressed="false">대체로 감소한다</button>
+              <button type="button" class="trendAnswerBtn" data-target="solTrendSelect" data-value="up" aria-pressed="false">대체로 증가한다</button>
+            </div>
+          </div>
+          <button class="primaryBtn" id="checkTrendSentence">정리 문장 확인</button>
+        </div>
+        <div class="resultBox" id="trendSentenceFeedback">두 경향을 선택해 관찰 결과를 한 문장으로 정리해보세요.</div>
+      </div>
+    </section>
+
+    <section id="mystery" class="section">
+      <div class="activityHeader">
+        <div class="activityKicker">🧩 추론 미션</div>
+        <h2>탐구활동 3. 관찰 단서로 미지 분자 판별하기</h2>
+        <p>구조를 바로 보지 말고 끓는점, 용해도, 산화 가능성, 산성 여부 등의 단서를 차례로 열어보세요. 필요한 단서만 사용해 물질군과 탄소 수를 추론합니다.</p>
+      </div>
+      <div class="quizBox">
+        <div class="card mysteryCard">
+          <h2>미지 분자 가상 모형</h2>
+          <div class="modelWrap" style="position:relative;">
+            <div id="mysteryModel"></div>
+            <div class="mysteryMask" id="mysteryMask">구조는 마지막 확인용 단서입니다.<br>먼저 오른쪽의 물성·반응성 단서로 추론해보세요.</div>
+          </div>
+          <div class="formulaGrid">
+            <div class="formulaBox">
+              <div class="formulaLabel">분자식</div>
+              <div class="formulaText secret" id="mysteryFormula">-</div>
+            </div>
+            <div class="formulaBox">
+              <div class="formulaLabel">시성식</div>
+              <div class="formulaText secret" id="mysteryCondensed">-</div>
+            </div>
+          </div>
+          <div class="actionRow">
+            <button class="ghostBtn" id="revealFormula">분자식 보기</button>
+            <button class="ghostBtn" id="revealCondensed">시성식 보기</button>
+            <button class="ghostBtn" id="revealStructure">전체 구조 보기</button>
+            <button class="primaryBtn" id="newMystery" style="margin-left:auto;">다른 미지 분자</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>구조 분석 및 판별 패널</h2>
+          <h3>1. 관찰 단서 열기</h3>
+          <div class="clueNotice">※ 반응성은 일반적인 고등학교 실험 조건에서 나타나는 대표 경향입니다. 냄새는 자료로만 확인하고 실제 물질을 직접 맡지 마세요.</div>
+          <div class="evidenceList" id="evidenceList"></div>
+          <h3 style="margin-top:20px">2. 작용기 계열 판정</h3>
+          <div class="answerGrid" id="familyAnswer"></div>
+          <h3 style="margin-top:20px">3. 포함된 탄소 수</h3>
+          <div class="answerGrid" id="carbonAnswer"></div>
+          <h3 style="margin-top:20px">4. 성질 예측</h3>
+          <div class="answerGrid" id="propertyAnswer"></div>
+          <button class="primaryBtn" id="submitMystery" style="width:100%; margin-top:16px;">추론 제출하고 해설 보기</button>
+          <div class="feedback" id="mysteryFeedback">구조에서 결합선과 작용기를 먼저 관찰한다.</div>
+          <div class="solvedReview" id="solvedReview" hidden aria-live="polite">
+            <div class="solvedReviewTitle">정답 분자의 전체 구조</div>
+            <div id="solvedModel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="life" class="section">
+      <div class="activityHeader">
+        <div class="activityKicker">🏠 적용 미션</div>
+        <h2>확장활동. 생활 속 탄소 화합물 분류하기</h2>
+        <p>생활 속 물질 카드의 시성식과 특징을 보고 알코올, 알데하이드, 카복실산으로 분류해보세요.</p>
+      </div>
+      <div class="lifeGrid">
+        <div class="card">
+          <h2>생활 속 물질 카드 (시성식 포함)</h2>
+          <div class="itemBank" id="itemBank"></div>
+          <div class="actionRow" style="margin-top:20px;">
+            <button class="ghostBtn" id="resetLife">초기화</button>
+            <button class="primaryBtn" id="checkLife">분류 채점하기</button>
+          </div>
+          <div class="resultBox" id="lifeResult">카드를 알맞은 작용기 계열 드롭존으로 옮겨보세요.</div>
+        </div>
+        <div class="card">
+          <h2>작용기 계열별 분류 프로세스</h2>
+          <div class="dropGrid" id="dropGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-container">
+    <span>© 2026 사이음(sci_eum). 과학의 사이, 사람을 잇다.</span>
+    <a href="https://fern-crater-01e.notion.site/2d67ccb904db81c5b78ae61f5a7d6e50?pvs=105" target="_blank" rel="noopener noreferrer" class="footer-link" title="오류 문의">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Notion-logo.svg" alt="Notion" class="notion-icon">
+    </a>
+  </footer>
+
+<script>
+const families = {
+  alcohol: { label:'알코올', group:'-OH', description:'탄소 골격에 하이드록시기(-OH)가 결합한 탄소 화합물' },
+  aldehyde: { label:'알데하이드', group:'-CHO', description:'분자 끝에 알데하이드기(-CHO)가 있는 탄소 화합물' },
+  acid: { label:'카복실산', group:'-COOH', description:'분자 끝에 카복실기(-COOH)가 있는 탄소 화합물' }
+};
+const carbonLabels = {1:'1개',2:'2개',3:'3개',4:'4개'};
+const data = {
+  alcohol: {
+    1:{ name:'메탄올', formula:'CH4O', condensed:'CH3OH', formulaHtml:'CH<sub>4</sub>O', condensedHtml:'CH<sub>3</sub>OH', bp:64.7, sol:'물과 완전히 섞임', solIndex:100, smell:'약한 알코올 냄새, 독성이 큼', reaction:'조건에 따라 산화되어 메탄알, 이어서 메탄산이 될 수 있음', acidic:'중성에 가까움', use:'용매·연료로 쓰이나 마시면 매우 위험하다.', property:'-OH가 물과 수소 결합을 만들 수 있다.', familyProperty:'작은 알코올은 물과 잘 섞이고 탄화수소보다 끓는점이 높다.', clues:['hydroxyl','alcoholOH','noCarbonyl'], valence:[['C','C-H 3개 + C-O 1개','탄소 결합 4개 만족'],['O','O-C 1개 + O-H 1개','산소 결합 2개 만족']] },
+    2:{ name:'에탄올', formula:'C2H6O', condensed:'CH3CH2OH', formulaHtml:'C<sub>2</sub>H<sub>6</sub>O', condensedHtml:'CH<sub>3</sub>CH<sub>2</sub>OH', bp:78.4, sol:'물과 완전히 섞임', solIndex:92, smell:'특유의 알코올 냄새', reaction:'조건에 따라 산화되어 에탄알, 이어서 에탄산이 될 수 있음', acidic:'중성에 가까움', use:'소독제·연료·용매로 이용된다.', property:'-OH가 물과 수소 결합을 만들 수 있다.', familyProperty:'같은 계열에서 탄소 수가 늘면 분산력이 커진다.', clues:['hydroxyl','alcoholOH','noCarbonyl'], valence:[['C1','C-C 1개 + C-H 3개','탄소 결합 4개 만족'],['C2','C-C 1개 + C-O 1개 + C-H 2개','탄소 결합 4개 만족'],['O','O-C 1개 + O-H 1개','산소 결합 2개 만족']] },
+    3:{ name:'1-프로판올', formula:'C3H8O', condensed:'CH3CH2CH2OH', formulaHtml:'C<sub>3</sub>H<sub>8</sub>O', condensedHtml:'CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH', bp:97.2, sol:'물과 완전히 섞임', solIndex:78, smell:'알코올 냄새', reaction:'1차 알코올로서 산화되어 프로판알, 이어서 프로판산이 될 수 있음', acidic:'중성에 가까움', use:'용매와 화학 원료로 이용된다.', property:'탄소 사슬이 길어져 분산력이 커지고 끓는점이 증가한다.', familyProperty:'같은 계열에서 탄소 수가 늘면 끓는점이 증가한다.', clues:['hydroxyl','alcoholOH','noCarbonyl'], valence:[['C1','C-C 1개 + C-H 3개','탄소 결합 4개 만족'],['C2','C-C 2개 + C-H 2개','탄소 결합 4개 만족'],['C3','C-C 1개 + C-O 1개 + C-H 2개','탄소 결합 4개 만족'],['O','O-C 1개 + O-H 1개','산소 결합 2개 만족']] },
+    4:{ name:'1-뷰탄올', formula:'C4H10O', condensed:'CH3CH2CH2CH2OH', formulaHtml:'C<sub>4</sub>H<sub>10</sub>O', condensedHtml:'CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH', bp:117.7, sol:'약 7.9 g/100 mL (25℃)', solIndex:32, smell:'강한 알코올·퓨젤유 냄새', reaction:'1차 알코올로서 산화되어 뷰탄알, 이어서 뷰탄산이 될 수 있음', acidic:'중성에 가까움', use:'도료·수지 제조의 용매로 이용된다.', property:'비극성 탄소 사슬의 영향이 커져 물에 대한 용해도가 감소한다.', familyProperty:'탄소 수 증가로 끓는점은 오르고 물 용해도는 낮아진다.', clues:['hydroxyl','alcoholOH','noCarbonyl'], valence:[['C1','C-C 1개 + C-H 3개','탄소 결합 4개 만족'],['C2·C3','각 C-C 2개 + C-H 2개','탄소 결합 4개 만족'],['C4','C-C 1개 + C-O 1개 + C-H 2개','탄소 결합 4개 만족'],['O','O-C 1개 + O-H 1개','산소 결합 2개 만족']] }
+  },
+  aldehyde: {
+    1:{ name:'메탄알', formula:'CH2O', condensed:'HCHO', formulaHtml:'CH<sub>2</sub>O', condensedHtml:'HCHO', bp:-19.0, sol:'물에 매우 잘 녹음', solIndex:100, smell:'매우 자극적인 냄새', reaction:'쉽게 산화되어 메탄산이 되며 은거울 반응을 나타낼 수 있음', acidic:'산성 아님', use:'수용액은 포르말린으로 알려져 있다.', property:'-CHO의 C=O 탄소에 H가 직접 결합한다.', familyProperty:'알데하이드는 산화되어 카복실산이 될 수 있다.', clues:['carbonyl','aldehydeH'], valence:[['C','C=O 1개 + C-H 2개','탄소 결합 4개 만족'],['O','C=O 이중 결합','산소 결합 2개 만족']] },
+    2:{ name:'에탄알', formula:'C2H4O', condensed:'CH3CHO', formulaHtml:'C<sub>2</sub>H<sub>4</sub>O', condensedHtml:'CH<sub>3</sub>CHO', bp:20.2, sol:'물과 잘 섞임', solIndex:90, smell:'자극적이며 과일과 비슷한 냄새', reaction:'쉽게 산화되어 에탄산이 되며 은거울 반응을 나타낼 수 있음', acidic:'산성 아님', use:'에탄올 산화 과정에서 생성될 수 있다.', property:'극성 C=O가 있으나 O-H 결합은 없다.', familyProperty:'알데하이드는 산화되어 카복실산이 될 수 있다.', clues:['carbonyl','aldehydeH'], valence:[['C1','C-C 1개 + C-H 3개','탄소 결합 4개 만족'],['C2','C-C 1개 + C=O 1개 + C-H 1개','탄소 결합 4개 만족'],['O','C=O 이중 결합','산소 결합 2개 만족']] },
+    3:{ name:'프로판알', formula:'C3H6O', condensed:'CH3CH2CHO', formulaHtml:'C<sub>3</sub>H<sub>6</sub>O', condensedHtml:'CH<sub>3</sub>CH<sub>2</sub>CHO', bp:48.8, sol:'물에 잘 녹음', solIndex:68, smell:'자극적인 과일 냄새', reaction:'쉽게 산화되어 프로판산이 되며 은거울 반응을 나타낼 수 있음', acidic:'산성 아님', use:'유기 합성의 중간체로 이용된다.', property:'탄소 사슬이 길어지면 비극성 부분의 영향이 커진다.', familyProperty:'알데하이드는 산화되어 카복실산이 될 수 있다.', clues:['carbonyl','aldehydeH'], valence:[['C1','C-C 1개 + C-H 3개','탄소 결합 4개 만족'],['C2','C-C 2개 + C-H 2개','탄소 결합 4개 만족'],['C3','C-C 1개 + C=O 1개 + C-H 1개','탄소 결합 4개 만족'],['O','C=O 이중 결합','산소 결합 2개 만족']] },
+    4:{ name:'뷰탄알', formula:'C4H8O', condensed:'CH3CH2CH2CHO', formulaHtml:'C<sub>4</sub>H<sub>8</sub>O', condensedHtml:'CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CHO', bp:75.7, sol:'물에 제한적으로 녹음', solIndex:30, smell:'자극적이고 불쾌한 냄새', reaction:'쉽게 산화되어 뷰탄산이 되며 은거울 반응을 나타낼 수 있음', acidic:'산성 아님', use:'고무·수지 제조의 중간체로 이용된다.', property:'극성 C=O가 있지만 길어진 탄소 사슬 때문에 물 용해도가 낮아진다.', familyProperty:'탄소 수 증가로 끓는점은 오르고 물 용해도는 낮아진다.', clues:['carbonyl','aldehydeH'], valence:[['C1','C-C 1개 + C-H 3개','탄소 결합 4개 만족'],['C2·C3','각 C-C 2개 + C-H 2개','탄소 결합 4개 만족'],['C4','C-C 1개 + C=O 1개 + C-H 1개','탄소 결합 4개 만족'],['O','C=O 이중 결합','산소 결합 2개 만족']] }
+  },
+  acid: {
+    1:{ name:'메탄산(포름산)', formula:'CH2O2', condensed:'HCOOH', formulaHtml:'CH<sub>2</sub>O<sub>2</sub>', condensedHtml:'HCOOH', bp:100.8, sol:'물과 완전히 섞임', solIndex:100, smell:'날카롭고 자극적인 냄새', reaction:'물에서 일부 이온화해 산성을 나타내고 염기와 중화 반응하며, 은거울 반응을 나타낼 수 있음', acidic:'산성', use:'포름산 또는 개미산이라고도 하며 가죽 가공 등에 쓰인다.', property:'-COOH에는 C=O, C-O, O-H 결합이 모두 있다.', special:'알데하이드기를 따로 가진 것은 아니지만, 카복실 탄소에 H가 직접 결합한 HCOOH 구조 때문에 일부 알데하이드처럼 환원성을 보여 은거울 반응을 나타낼 수 있는 예외적인 카복실산이다.', familyProperty:'카복실산이면서 카복실 탄소에 H가 결합해 환원성을 보일 수 있다.', clues:['carbonyl','hydroxyl','carboxyl','acidic'], valence:[['C','C=O 1개 + C-O 1개 + C-H 1개','탄소 결합 4개 만족'],['O1','C=O 이중 결합','산소 결합 2개 만족'],['O2','O-C 1개 + O-H 1개','산소 결합 2개 만족']] },
+    2:{ name:'에탄산', formula:'C2H4O2', condensed:'CH3COOH', formulaHtml:'C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>', condensedHtml:'CH<sub>3</sub>COOH', bp:118.1, sol:'물과 완전히 섞임', solIndex:92, smell:'식초 냄새', reaction:'물에서 일부 이온화해 산성을 나타내고 염기와 중화 반응함', acidic:'산성', use:'식초의 신맛 성분이다.', property:'-COOH가 물과 강하게 상호작용하고 산성을 나타낸다.', familyProperty:'카복실산은 산성을 나타내며 강한 분자 간 수소 결합을 한다.', clues:['carbonyl','hydroxyl','carboxyl','acidic'], valence:[['C1','C-C 1개 + C-H 3개','탄소 결합 4개 만족'],['C2','C-C 1개 + C=O 1개 + C-O 1개','탄소 결합 4개 만족'],['O1','C=O 이중 결합','산소 결합 2개 만족'],['O2','O-C 1개 + O-H 1개','산소 결합 2개 만족']] },
+    3:{ name:'프로판산', formula:'C3H6O2', condensed:'CH3CH2COOH', formulaHtml:'C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>', condensedHtml:'CH<sub>3</sub>CH<sub>2</sub>COOH', bp:141.1, sol:'물과 잘 섞임', solIndex:74, smell:'톡 쏘는 지방산 냄새', reaction:'물에서 일부 이온화해 산성을 나타내고 염기와 중화 반응함', acidic:'산성', use:'식품 보존제 원료 등으로 이용된다.', property:'-COOH의 영향으로 산성이며 탄소 사슬 증가로 끓는점이 높다.', familyProperty:'카복실산은 산성을 나타내며 강한 분자 간 수소 결합을 한다.', clues:['carbonyl','hydroxyl','carboxyl','acidic'], valence:[['C1','C-C 1개 + C-H 3개','탄소 결합 4개 만족'],['C2','C-C 2개 + C-H 2개','탄소 결합 4개 만족'],['C3','C-C 1개 + C=O 1개 + C-O 1개','탄소 결합 4개 만족'],['O1','C=O 이중 결합','산소 결합 2개 만족'],['O2','O-C 1개 + O-H 1개','산소 결합 2개 만족']] },
+    4:{ name:'뷰탄산', formula:'C4H8O2', condensed:'CH3CH2CH2COOH', formulaHtml:'C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>', condensedHtml:'CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH', bp:163.5, sol:'약 7 g/100 mL (20℃)', solIndex:34, smell:'산패한 버터와 비슷한 냄새', reaction:'물에서 일부 이온화해 산성을 나타내고 염기와 중화 반응함', acidic:'산성', use:'향료·에스터 합성의 원료로 이용된다.', property:'-COOH는 친수성이지만 길어진 탄소 사슬의 소수성 영향이 커진다.', familyProperty:'탄소 수 증가로 끓는점은 오르고 물 용해도는 낮아진다.', clues:['carbonyl','hydroxyl','carboxyl','acidic'], valence:[['C1','C-C 1개 + C-H 3개','탄소 결합 4개 만족'],['C2·C3','각 C-C 2개 + C-H 2개','탄소 결합 4개 만족'],['C4','C-C 1개 + C=O 1개 + C-O 1개','탄소 결합 4개 만족'],['O1','C=O 이중 결합','산소 결합 2개 만족'],['O2','O-C 1개 + O-H 1개','산소 결합 2개 만족']] }
+  }
+};
+
+const clueOptions = [
+  {key:'carbonyl', text:'C=O 이중 결합이 보인다.'},
+  {key:'hydroxyl', text:'O-H 결합이 보인다.'},
+  {key:'alcoholOH', text:'-OH가 탄소 사슬 끝에 붙어 있다.'},
+  {key:'aldehydeH', text:'C=O 탄소에 H가 직접 결합해 있다.'},
+  {key:'carboxyl', text:'C=O와 O-H가 같은 탄소에 연결되어 있다.'},
+  {key:'acidic', text:'산성을 나타낼 수 있는 -COOH 구조가 있다.'},
+  {key:'noCarbonyl', text:'C=O 이중 결합은 보이지 않는다.'}
+];
+
+let state = { family:'alcohol', carbon:2, compareFamily:'alcohol', compareCarbon:2, compareInquiryMode:'sameFamily', selectedStatements:new Set(), mystery:null, selectedFamily:null, selectedCarbon:null, selectedProperty:null, clues:new Set(), openedEvidence:new Set(), revealFormula:false, revealCondensed:false, revealStructure:false };
+let placed = {};
+
+function $(id){return document.getElementById(id)}
+function getMol(f=state.family,c=state.carbon){return data[f][c]}
+function familyLabel(f){return families[f].label}
+
+/* [버그 수정] 전역 스크립트 실행 안정성 강화 및 명확한 초기 렌더링 함수 연동 */
+function renderButtons(){
+  const fb = $('familyButtons'); 
+  if(fb) {
+    fb.innerHTML = Object.keys(families).map(f => 
+      `<button class="choice${state.family===f?' active':''}" onclick="state.family='${f}'; renderAll();">${families[f].label}</button>`
+    ).join('');
+  }
+  
+  const cb = $('carbonButtons'); 
+  if(cb) {
+    cb.innerHTML = [1,2,3,4].map(c => 
+      `<button class="choice${state.carbon===c?' active':''}" onclick="state.carbon=${c}; renderAll();">${carbonLabels[c]}</button>`
+    ).join('');
+  }
+}
+
+function hintText(atom){
+  if(atom.el=='C' && atom.role=='carbonyl') return '이 탄소는 카보닐(C=O) 탄소이므로 120도 평면 삼각형 구조를 나타냅니다.';
+  if(atom.el=='C') return '단일 공유 결합만 하는 탄소는 본래 입체적인 정사면체(109.5도) 구조를 나타냅니다.';
+  if(atom.el=='O' && atom.role=='carbonylO') return '산소와 탄소의 이중 공유 결합(=O) 파트입니다.';
+  if(atom.el=='O') return '하이드록시기의 산소는 비공유 전자쌍 반발로 인해 굽은형 구조를 이룹니다.';
+  if(atom.el=='H' && atom.role=='hydroxylH') return '산소에 직접 결합하여 강한 분자 간 수소 결합을 일으키는 수소 원자입니다.';
+  return '수소 원자는 1개의 단일 결합을 수행하여 탄소 골격을 보완합니다.';
+}
+
+/* [구조 대수정] 수평 정렬 2D 축 연산 설계로 메탄알·에탄알·프로판알 전 계열 오버랩 완벽 제거 */
+function buildGraph(f, c){
+  const atoms=[]; const bonds=[]; const cy=150;
+  function atom(id,el,x,y,role=''){atoms.push({id,el,x,y,role}); return id;}
+  function bond(a,b,type='single'){bonds.push({a,b,type});}
+
+  let cx = [];
+  if (c === 1) cx = [230];
+  else {
+    const gap = c === 4 ? 88 : 105;
+    const start = c === 4 ? 72 : (460 - gap * (c - 1)) / 2;
+    cx = Array.from({length:c}, (_,i) => start + gap * i);
+  }
+
+  for(let i=1; i<=c; i++) {
+    atom(`C${i}`, 'C', cx[i-1], cy, (i===c && f!=='alcohol')?'carbonyl':'alkyl');
+  }
+  for(let i=1; i<c; i++) bond(`C${i}`, `C${i+1}`);
+
+  for(let i=1; i<=c; i++){
+    const x = cx[i-1];
+    const isTerminal = (i === c);
+
+    if (!isTerminal) {
+      atom(`H${i}_T`, 'H', x, cy-65, 'carbonH'); bond(`C${i}`, `H${i}_T`);
+      atom(`H${i}_B`, 'H', x, cy+65, 'carbonH'); bond(`C${i}`, `H${i}_B`);
+      if (i === 1) { atom(`H${i}_L`, 'H', x-65, cy, 'carbonH'); bond(`C${i}`, `H${i}_L`); }
+    } else {
+      if (f === 'alcohol') {
+        // [버그 수정 완료] 탄소 결합 수소(carbonH)와 작용기 수소(hydroxylH)의 확실한 ID/역할 분리
+        atom(`H${i}_T`, 'H', x, cy-65, 'carbonH'); bond(`C${i}`, `H${i}_T`);
+        atom(`H${i}_B`, 'H', x, cy+65, 'carbonH'); bond(`C${i}`, `H${i}_B`);
+        if (c === 1) { atom(`H${i}_L`, 'H', x-65, cy, 'carbonH'); bond(`C${i}`, `H${i}_L`); }
+        
+        atom('Oa', 'O', x+65, cy, 'hydroxylO'); bond(`C${i}`, 'Oa');
+        atom('HO', 'H', x+110, cy+35, 'hydroxylH'); bond('Oa', 'HO');
+      } 
+      else if (f === 'aldehyde') {
+        if (c === 1) {
+          atom('Ocarbonyl', 'O', x, cy-65, 'carbonylO'); bond(`C${i}`, 'Ocarbonyl', 'double');
+          atom('H1_L', 'H', x-58, cy+35, 'aldehydeH'); bond(`C${i}`, 'H1_L');
+          atom('H1_R', 'H', x+58, cy+35, 'aldehydeH'); bond(`C${i}`, 'H1_R');
+        } else {
+          atom('Ocarbonyl', 'O', x+55, cy-42, 'carbonylO'); bond(`C${i}`, 'Ocarbonyl', 'double');
+          atom('H_ald', 'H', x+55, cy+42, 'aldehydeH'); bond(`C${i}`, 'H_ald');
+        }
+      } 
+      else if (f === 'acid') {
+        if (c === 1) {
+          atom('Ocarbonyl', 'O', x, cy-65, 'carbonylO'); bond(`C${i}`, 'Ocarbonyl', 'double');
+          atom('H_acid', 'H', x-58, cy+35, 'carbonH'); bond(`C${i}`, 'H_acid');
+          atom('Oh', 'O', x+58, cy+35, 'hydroxylO'); bond(`C${i}`, 'Oh');
+          atom('HO', 'H', x+112, cy+35, 'hydroxylH'); bond('Oh', 'HO');
+        } else {
+          atom('Ocarbonyl', 'O', x+55, cy-42, 'carbonylO'); bond(`C${i}`, 'Ocarbonyl', 'double');
+          atom('Oh', 'O', x+55, cy+42, 'hydroxylO'); bond(`C${i}`, 'Oh');
+          atom('HO', 'H', x+108, cy+42, 'hydroxylH'); bond('Oh', 'HO');
+        }
+      }
+    }
+  }
+  const maxX=Math.max(...atoms.map(a=>a.x))+75;
+  return {atoms, bonds, width:Math.max(460, maxX), height:310, offsetY:0};
+}
+
+function renderStructure(container, mol, f, c, options={}){
+  container.innerHTML='';
+  const showH = options.showH ?? $('showH')?.checked ?? true;
+  const graph=buildGraph(f,c); const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg'); svg.setAttribute('class','structureSvg'); svg.setAttribute('viewBox',`0 0 ${graph.width} ${graph.height}`);
+  
+  const atomMap={}; graph.atoms.forEach(a=>atomMap[a.id]={...a, y:a.y+graph.offsetY});
+  function isHiddenH(id){return !showH && atomMap[id]?.el==='H';}
+  
+  function line(x1,y1,x2,y2,cls='bond') {
+    const l=document.createElementNS(ns,'line'); l.setAttribute('x1',x1); l.setAttribute('y1',y1); l.setAttribute('x2',x2); l.setAttribute('y2',y2); l.setAttribute('class',cls); svg.appendChild(l);
+  }
+  
+  graph.bonds.forEach(b=>{
+    if(isHiddenH(b.a)||isHiddenH(b.b)) return;
+    const a=atomMap[b.a], d=atomMap[b.b];
+    if(b.type==='double'){
+      line(a.x-4,a.y,d.x-4,d.y,'bond double'); line(a.x+4,a.y,d.x+4,d.y,'bond double');
+    } else line(a.x,a.y,d.x,d.y,'bond');
+  });
+
+  // 하이라이트 경계선 추적 (알코올 치환 수소는 필터로 완벽히 배제)
+  const funcAtoms = graph.atoms.filter(a => ['hydroxylO','hydroxylH','carbonylO','carbonyl','aldehydeH'].includes(a.role)).filter(a=>showH || a.el!=='H');
+  if(funcAtoms.length){
+    const xs=funcAtoms.map(a=>a.x), ys=funcAtoms.map(a=>a.y+graph.offsetY); 
+    const minX=Math.min(...xs)-18, maxX=Math.max(...xs)+18, minY=Math.min(...ys)-18, maxY=Math.max(...ys)+18;
+    const rect=document.createElementNS(ns,'rect'); rect.setAttribute('x',minX); rect.setAttribute('y',minY); rect.setAttribute('width',maxX-minX); rect.setAttribute('height',maxY-minY); rect.setAttribute('rx',14); rect.setAttribute('class','funcHalo'); svg.appendChild(rect);
+  }
+
+  graph.atoms.forEach(a=>{
+    if(!showH && a.el==='H') return;
+    const yy=a.y+graph.offsetY; const g=document.createElementNS(ns,'g'); g.addEventListener('click',()=>showHint(hintText(a)));
+    
+    const circle=document.createElementNS(ns,'circle'); circle.setAttribute('cx',a.x); circle.setAttribute('cy',yy); circle.setAttribute('r',a.el==='H'?18:24); circle.setAttribute('class',`atomCircle atom${a.el}`); g.appendChild(circle);
+    
+    const text=document.createElementNS(ns,'text'); text.setAttribute('x',a.x); text.setAttribute('y',yy+1); text.setAttribute('class','atomText'); text.setAttribute('fill', a.el==='H'?'#1e293b':'#ffffff'); text.textContent=a.el; g.appendChild(text);
+    svg.appendChild(g);
+  });
+  container.appendChild(svg);
+}
+
+function showHint(text){
+  if(!$('showVsepr')?.checked){ $('vseprHint').textContent='구조 힌트 표시가 꺼져 있다.'; return; }
+  $('vseprHint').textContent=text;
+}
+
+function renderPropertySheet(){
+  const mol=getMol();
+  $('propertySheet').innerHTML=`
+    <div class="propertySheetHead">
+      <div><h3>${mol.name} 성질 카드</h3><div class="small">구조의 작용기와 물성을 연결해 읽어보세요.</div></div>
+      <button class="ghostBtn" type="button">닫기</button>
+    </div>
+    <div class="propertyDetailGrid">
+      <div class="propertyDetail"><b>분자 이름 · 분자식</b><span>${mol.name}<br>${mol.formulaHtml}</span></div>
+      <div class="propertyDetail"><b>작용기 · 물질군</b><span>${families[state.family].group}<br>${familyLabel(state.family)}</span></div>
+      <div class="propertyDetail"><b>끓는점</b><span>${bpLabel(mol.bp)}</span></div>
+      <div class="propertyDetail"><b>물에 대한 용해도</b><span>${mol.sol}</span></div>
+      <div class="propertyDetail"><b>냄새 또는 특징</b><span>${mol.smell}</span></div>
+      <div class="propertyDetail"><b>산성 여부</b><span>${mol.acidic}</span></div>
+      <div class="propertyDetail" style="grid-column:span 2;"><b>산화 가능성 · 반응성</b><span>${mol.reaction}</span></div>
+      ${mol.special?`<div class="propertyDetail specialChemNote"><b>💡 예외 포인트 · 오개념 주의</b><span>${mol.special}</span></div>`:''}
+    </div>
+    <div class="approxNote">※ 끓는점은 1기압에서의 대표값이며, 용해도와 냄새 정보는 온도·농도에 따라 달라질 수 있는 대략적인 경향 비교용 자료입니다.</div>`;
+  const close=$('propertySheet').querySelector('button');
+  close.onclick=()=>{$('propertySheet').hidden=true; $('showPropertyCard').textContent='이 분자의 성질 카드 보기';};
+}
+
+function togglePropertySheet(forceOpen=false){
+  const sheet=$('propertySheet');
+  const shouldOpen=forceOpen || sheet.hidden;
+  if(shouldOpen) renderPropertySheet();
+  sheet.hidden=!shouldOpen;
+  $('showPropertyCard').textContent=shouldOpen?'성질 카드 닫기':'이 분자의 성질 카드 보기';
+}
+
+function renderMain(){
+  const mol=getMol();
+  $('molName').textContent=mol.name;
+  $('molDesc').textContent=families[state.family].description;
+  $('familyBadge').textContent=`${familyLabel(state.family)} ${families[state.family].group}`;
+  $('molFormula').innerHTML=mol.formulaHtml;
+  $('molCondensed').innerHTML=mol.condensedHtml;
+  renderStructure($('model'), mol, state.family, state.carbon);
+  
+  $('propertyGrid').innerHTML=`
+    <div class="propertyCard"><b>끓는점 (1기압 대표값)</b><div class="dataValue">${bpLabel(mol.bp)}</div><span>탄소 수와 분자 간 힘을 함께 비교</span></div>
+    <div class="propertyCard"><b>물 용해도 (경향 비교용)</b><div class="dataValue" style="font-size:16px; margin-top:6px;">${mol.sol}</div><span>극성 작용기와 비극성 탄소 사슬의 균형</span></div>
+    <div class="propertyCard"><b>핵심 요약</b><span style="font-size:12.5px; color:#475569; display:block; margin-top:4px;">${mol.property}<br>• ${mol.use}${mol.special?`<br><strong style="display:block;margin-top:7px;color:#c2410c;">💡 ${mol.special}</strong>`:''}</span></div>`;
+    
+  $('functionalInfo').innerHTML=`<span class="chip red">작용기: ${families[state.family].group}</span><span class="chip">탄소수: ${state.carbon}개</span><span class="chip green">계열: ${familyLabel(state.family)}</span>`;
+  $('vseprHint').textContent = $('showVsepr').checked ? '모형의 원자를 선택하면 입체 기하 구조 힌트가 표시된다.' : '구조 힌트 표시가 꺼져 있다.';
+  $('valenceTable').innerHTML = mol.valence.map(row=>`<div class="valenceRow"><b>${row[0]}</b><span>${row[1]}</span><span class="status ok">${row[2]}</span></div>`).join('');
+  if(!$('propertySheet').hidden) renderPropertySheet();
+}
+
+function bpLabel(v){return `${v.toFixed(v%1===0?0:1)}℃`}
+function normalizeBp(v){ return Math.max(8, Math.min(100, ((v + 20) / 165) * 100)); }
+function normalizeSol(v){ return Math.max(5, Math.min(100, v)); }
+
+
+const statementSets = {
+  sameFamily: [
+    {id:'fg1', text:'작용기를 고정하면, 세 분자는 같은 계열의 대표 화학적 성질을 공유한다.', correct:true},
+    {id:'fg2', text:'같은 작용기 계열에서는 탄소 수가 증가할수록 끓는점이 높아지는 경향이 있다.', correct:true},
+    {id:'fg3', text:'탄소 수가 증가하면 탄화수소 부분이 커져 물과 섞이는 정도가 낮아지는 방향으로 해석할 수 있다.', correct:true},
+    {id:'fg4', text:'탄소 수가 바뀌면 작용기도 반드시 함께 바뀐다.', correct:false},
+    {id:'fg5', text:'탄소 수가 증가하면 끓는점은 항상 낮아진다.', correct:false},
+    {id:'fg6', text:'같은 작용기라면 분자식도 모두 같다.', correct:false}
+  ],
+  sameCarbon: [
+    {id:'fc1', text:'탄소 수를 고정해도 작용기가 달라지면 대표 성질이 달라진다.', correct:true},
+    {id:'fc2', text:'C=O, O-H, -COOH의 존재 여부는 작용기 분류의 근거가 된다.', correct:true},
+    {id:'fc3', text:'같은 탄소 수에서는 대체로 알데하이드 < 알코올 < 카복실산 순으로 끓는점이 커진다.', correct:true},
+    {id:'fc4', text:'탄소 수가 같으면 분자식과 성질도 모두 같다.', correct:false},
+    {id:'fc5', text:'카복실산은 -OH가 있으므로 알코올로 분류해야 한다.', correct:false},
+    {id:'fc6', text:'알데하이드는 O-H 결합을 가지므로 물과 강한 수소 결합을 만든다.', correct:false}
+  ]
+};
+
+function renderStatementActivity(){
+  const modeBox = $('compareInquiryModeButtons');
+  if(!modeBox) return;
+  modeBox.innerHTML = [
+    {key:'sameFamily', label:'작용기 고정 결과 해석'},
+    {key:'sameCarbon', label:'탄소 수 고정 결과 해석'}
+  ].map(m => `<button class="selectChip${state.compareInquiryMode===m.key?' active':''}" onclick="state.compareInquiryMode='${m.key}'; state.selectedStatements=new Set(); renderStatementActivity();">${m.label}</button>`).join('');
+
+  const grid = $('statementGrid');
+  grid.innerHTML = statementSets[state.compareInquiryMode].map(s => 
+    `<button class="statementBtn${state.selectedStatements.has(s.id)?' active':''}" data-id="${s.id}">${s.text}</button>`
+  ).join('');
+  grid.querySelectorAll('.statementBtn').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.id;
+    if(state.selectedStatements.has(id)) state.selectedStatements.delete(id);
+    else state.selectedStatements.add(id);
+    renderStatementActivity();
+  }));
+
+  $('statementFeedback').innerHTML = state.compareInquiryMode === 'sameFamily'
+    ? '작용기를 고정하고 탄소 수만 바꾸었을 때 뒷받침되는 진술을 고르세요.'
+    : '탄소 수를 고정하고 작용기만 바꾸었을 때 뒷받침되는 진술을 고르세요.';
+}
+
+function checkStatements(){
+  const set = statementSets[state.compareInquiryMode];
+  let correctChosen = 0, wrongChosen = 0, missed = 0;
+  document.querySelectorAll('.statementBtn').forEach(btn => {
+    const s = set.find(x => x.id === btn.dataset.id);
+    const chosen = state.selectedStatements.has(s.id);
+    btn.classList.remove('good','bad','missed');
+    if(chosen && s.correct){ btn.classList.add('good'); correctChosen++; }
+    if(chosen && !s.correct){ btn.classList.add('bad'); wrongChosen++; }
+    if(!chosen && s.correct){ btn.classList.add('missed'); missed++; }
+  });
+  if(wrongChosen===0 && missed===0){
+    $('statementFeedback').innerHTML = '🟢 좋습니다. 관찰 결과로 뒷받침되는 진술을 모두 골랐습니다.';
+  } else {
+    $('statementFeedback').innerHTML = `⚠️ 맞게 고른 진술 ${correctChosen}개, 잘못 고른 진술 ${wrongChosen}개, 놓친 핵심 진술 ${missed}개입니다. 색이 표시된 카드를 근거로 다시 비교하세요.`;
+  }
+}
+
+function resetStatements(){
+  state.selectedStatements = new Set();
+  renderStatementActivity();
+}
+
+function renderCompareButtons(){
+  const cf=$('compareFamilyButtons'); if(!cf) return; cf.innerHTML='';
+  Object.keys(families).forEach(f=>{const b=document.createElement('button'); b.className='selectChip'+(state.compareFamily===f?' active':''); b.textContent=families[f].label; b.onclick=()=>{state.compareFamily=f; renderCompare();}; cf.appendChild(b);});
+  const cc=$('compareCarbonButtons'); if(!cc) return; cc.innerHTML='';
+  [1,2,3,4].forEach(c=>{const b=document.createElement('button'); b.className='selectChip'+(state.compareCarbon===c?' active':''); b.textContent=`탄소 ${c}개`; b.onclick=()=>{state.compareCarbon=c; renderCompare();}; cc.appendChild(b);});
+}
+
+function miniCard(f,c,mode){
+  const m=data[f][c];
+  return `<div class="miniCard" data-f="${f}" data-c="${c}" data-mode="${mode}">
+    <div class="miniTop"><span class="miniName">${m.name}</span><span class="miniFormula">${m.formulaHtml}</span></div>
+    <div style="font-size:13px; color:#475569;"><b>시성식</b> ${m.condensedHtml}</div>
+    <div class="propLine"><span>끓는점</span><span><b style="color:#0f172a;">${bpLabel(m.bp)}</b></span></div>
+    <div class="propLine"><span>끓는점 지표</span><span class="barTrack"><span class="barFill" style="display:block;width:${normalizeBp(m.bp)}%"></span></span></div>
+    <div class="propLine"><span>물 친화 지표*</span><span class="barTrack"><span class="solBarFill" style="display:block;width:${normalizeSol(m.solIndex)}%"></span></span></div>
+    <span class="solubilityPill">물 용해도: ${m.sol}</span>
+  </div>`;
+}
+
+function bindMiniCards(){
+  document.querySelectorAll('.miniCard').forEach(card=>card.addEventListener('click',()=>{
+    document.querySelectorAll(`.miniCard[data-mode="${card.dataset.mode}"]`).forEach(c=>c.classList.remove('selected'));
+    card.classList.add('selected');
+    const f=card.dataset.f; const c=parseInt(card.dataset.c);
+    if(card.dataset.mode==='sameFamily'){
+      const correct = c===4;
+      $('sameFamilyConclusion').innerHTML = correct
+        ? `🟢 정답입니다! 같은 계열에서는 탄소 수가 증가하면서 분산력이 커져 끓는점이 높아지는 경향을 보입니다. 동시에 비극성 탄소 사슬의 비중이 커져 물 용해도는 낮아집니다.`
+        : `❌ 다시 비교해 보세요. 분자량이 크고 탄소 사슬 골격이 가장 긴 물질의 끓는점이 높습니다.`;
+    } else {
+      const correct = f==='acid';
+      $('sameCarbonConclusion').innerHTML = correct
+        ? `🟢 정답입니다! 탄소 수가 같을 때 카복실산(-COOH)은 분자 간 매우 강력한 수소 결합을 형성하므로 끓는점이 가장 높습니다.`
+        : `❌ 다시 비교해 보세요. 탄소 수가 동일할 때는 카복실산 > 알코올 > 알데하이드 순으로 끓는점이 나타납니다.`;
+    }
+  }));
+}
+
+function renderCompare(){
+  renderCompareButtons();
+  $('sameFamilyList').innerHTML=[1,2,3,4].map(c=>miniCard(state.compareFamily,c,'sameFamily')).join('');
+  $('sameFamilyConclusion').innerHTML=`${familyLabel(state.compareFamily)} 계열의 카드에서 끓는점 막대와 물 친화 지표가 어느 방향으로 변하는지 먼저 관찰하세요.<br><span class="small">* 물 친화 지표는 정량 측정값이 아니라 수업용 상대 경향 표시입니다.</span>`;
+  $('sameCarbonList').innerHTML=Object.keys(families).map(f=>miniCard(f,state.compareCarbon,'sameCarbon')).join('');
+  $('sameCarbonConclusion').innerHTML=`탄소 수를 ${state.compareCarbon}개로 고정하고 관찰하면, 작용기의 종류에 따라 화학적 성질과 분자 간 인력이 완전히 달라짐을 알 수 있습니다.`;
+  $('sameFamilyTrend').innerHTML=`<b>${familyLabel(state.compareFamily)} 계열 자동 해석</b><br>탄소 수가 1개에서 4개로 증가할수록 전자 수와 분자 표면이 커져 <b>분산력이 증가</b>하므로 끓는점이 대체로 높아집니다. 반면 ${families[state.compareFamily].group}의 친수성 영향에 비해 비극성 탄소 사슬의 비중이 커져 <b>물에 대한 용해도는 대체로 감소</b>합니다.`;
+  $('sameCarbonTrend').innerHTML=`<b>탄소 ${state.compareCarbon}개인 세 계열 자동 해석</b><br>알데하이드는 주로 쌍극자-쌍극자 힘, 알코올은 O-H에 의한 수소 결합, 카복실산은 강한 수소 결합과 이합체 형성의 영향을 받습니다. 이 자료에서는 대체로 <b>알데하이드 &lt; 알코올 &lt; 카복실산</b> 순으로 끓는점이 높습니다.`;
+  bindMiniCards();
+  renderStatementActivity();
+}
+
+function bindTrendAnswerButtons(){
+  document.querySelectorAll('.trendAnswerBtn').forEach(btn=>btn.addEventListener('click',()=>{
+    const group=btn.closest('.answerChoiceGroup');
+    if(!group) return;
+    group.querySelectorAll('.trendAnswerBtn').forEach(choice=>{
+      const selected=choice===btn;
+      choice.classList.toggle('active',selected);
+      choice.setAttribute('aria-pressed',String(selected));
+    });
+    $(btn.dataset.target).value=btn.dataset.value;
+  }));
+}
+
+function checkTrendSentence(){
+  const bp=$('bpTrendSelect').value, sol=$('solTrendSelect').value;
+  if(!bp || !sol){ $('trendSentenceFeedback').textContent='두 항목을 모두 선택하세요.'; return; }
+  if(bp==='up' && sol==='down'){
+    $('trendSentenceFeedback').innerHTML='🟢 모범 해석: 같은 작용기에서 탄소 수가 증가하면 분자량과 분산력이 커져 끓는점은 대체로 증가한다. 동시에 비극성 탄소 사슬의 영향이 커져 물과의 상호작용이 상대적으로 약해지므로 물 용해도는 대체로 감소한다.';
+  } else {
+    $('trendSentenceFeedback').innerHTML='⚠️ 카드의 두 막대를 다시 보세요. 끓는점 막대는 길어지고, 물 친화 지표는 짧아지는 방향입니다.';
+  }
+}
+
+function randomMystery(){
+  const fs=Object.keys(families); const f=fs[Math.floor(Math.random()*fs.length)]; const cs=[1,2,3,4]; const c=cs[Math.floor(Math.random()*cs.length)];
+  state.mystery={f,c}; state.selectedFamily=null; state.selectedCarbon=null; state.selectedProperty=null; state.clues=new Set(); state.openedEvidence=new Set(); state.revealFormula=false; state.revealCondensed=false; state.revealStructure=false; renderMystery();
+}
+
+function mysteryEvidence(f,c,m){
+  const oxidation={
+    alcohol:'일반적인 산화 실험에서 1차 알코올은 먼저 알데하이드로 산화될 수 있으며, 산화가 계속되면 카복실산이 될 수 있다.',
+    aldehyde:'일반적인 산화 실험에서 카복실산으로 비교적 쉽게 산화되며, 은거울 반응을 나타낼 수 있다.',
+    acid:c===1
+      ? '염기와 중화 반응한다. 메탄산은 카복실산이지만 예외적으로 환원성을 보여 은거울 반응을 나타낼 수 있다.'
+      : '염기와 중화 반응하며, 일반적인 실험 조건에서는 쉽게 산화되지 않는다.'
+  };
+  const acidity={
+    alcohol:'-OH가 있지만 물에서 H⁺을 의미 있게 내놓지 않으므로, 수용액은 일반적으로 중성으로 다룬다.',
+    aldehyde:'알데하이드기(-CHO)는 수용액에서 산성을 나타내는 작용기가 아니다.',
+    acid:'물에 녹으면 -COOH의 수소 일부를 H⁺으로 내놓아 약한 산성을 나타낸다.'
+  };
+  const partial={
+    alcohol:'구조 일부에서 C-O-H 배열이 확인되며 C=O 결합은 보이지 않는다.',
+    aldehyde:'분자 끝부분에 C=O와 그 탄소에 직접 결합한 H가 있으며, O-H 결합은 없다.',
+    acid:'C=O와 O-H 결합 단서가 함께 나타난다. 두 결합의 정확한 연결 관계는 아직 숨겨져 있다.'
+  };
+  return [
+    {key:'bp', title:'끓는점 단서', text:`1기압에서의 대표 끓는점은 약 ${bpLabel(m.bp)}이다.`},
+    {key:'sol', title:'물 용해도 단서', text:`용해도 자료: ${m.sol}.`},
+    {key:'oxidation', title:'반응성 단서', text:oxidation[f]},
+    {key:'acid', title:'산성 여부 단서', text:acidity[f]},
+    {key:'carbon', title:'탄소 수 단서', text:`분자식과 구조 자료에서 탄소 원자가 ${c}개임을 확인할 수 있다.`},
+    {key:'smell', title:'냄새·생활 특징 단서', text:`자료에 기록된 대표적 특징은 “${m.smell}”이다. ${m.use}`},
+    {key:'partial', title:'작용기 일부 단서', text:partial[f]}
+  ];
+}
+
+function renderEvidence(){
+  const {f,c}=state.mystery, m=data[f][c];
+  $('evidenceList').innerHTML=mysteryEvidence(f,c,m).map(e=>`<button class="evidenceBtn${state.openedEvidence.has(e.key)?' revealed':''}" data-key="${e.key}"><strong>${e.title}</strong>${state.openedEvidence.has(e.key)?e.text:'눌러서 단서를 확인하세요.'}</button>`).join('');
+  $('evidenceList').querySelectorAll('.evidenceBtn').forEach(btn=>btn.onclick=()=>{state.openedEvidence.add(btn.dataset.key); renderEvidence();});
+}
+
+function selectMysteryAnswer(group,value){
+  const map={family:'selectedFamily', carbon:'selectedCarbon', property:'selectedProperty'};
+  state[map[group]]=value;
+  const box=$(group==='family'?'familyAnswer':group==='carbon'?'carbonAnswer':'propertyAnswer');
+  [...box.children].forEach(btn=>btn.classList.toggle('choicePending',String(btn.dataset.value)===String(value)));
+}
+
+function renderMystery(){
+  const {f,c}=state.mystery; const m=data[f][c];
+  $('mysteryFormula').innerHTML=m.formulaHtml; $('mysteryCondensed').innerHTML=m.condensedHtml;
+  $('mysteryFormula').className='formulaText secret'; $('mysteryCondensed').className='formulaText secret';
+  $('mysteryMask').hidden=false;
+  document.querySelector('.mysteryCard').classList.remove('solved');
+  $('solvedReview').hidden=true;
+  $('solvedModel').innerHTML='';
+  renderStructure($('mysteryModel'),m,f,c,{showH:true});
+  renderEvidence();
+
+  const fa=$('familyAnswer');
+  fa.innerHTML=Object.keys(families).map(x=>`<button class="answerBtn" data-value="${x}">${families[x].label}</button>`).join('');
+  [...fa.children].forEach(b=>b.onclick=()=>selectMysteryAnswer('family',b.dataset.value));
+  const ca=$('carbonAnswer');
+  ca.innerHTML=[1,2,3,4].map(x=>`<button class="answerBtn" data-value="${x}">${x}개</button>`).join('');
+  [...ca.children].forEach(b=>b.onclick=()=>selectMysteryAnswer('carbon',Number(b.dataset.value)));
+  const props=[
+    {key:'alcohol', text:'먼저 알데하이드로 산화 가능'},
+    {key:'aldehyde', text:'은거울 반응·카복실산으로 산화'},
+    {key:'acid', text:'H⁺을 내놓아 약한 산성'}
+  ];
+  const pa=$('propertyAnswer');
+  pa.innerHTML=props.map(p=>`<button class="answerBtn" data-value="${p.key}">${p.text}</button>`).join('');
+  [...pa.children].forEach(b=>b.onclick=()=>selectMysteryAnswer('property',b.dataset.value));
+  $('mysteryFeedback').textContent='필요한 단서를 연 뒤 세 항목을 모두 선택하고 추론을 제출하세요.';
+}
+
+function reveal(kind){
+  if(kind==='formula'){ state.revealFormula=true; $('mysteryFormula').className='formulaText revealed'; }
+  if(kind==='condensed'){ state.revealCondensed=true; $('mysteryCondensed').className='formulaText revealed'; }
+  if(kind==='structure'){ state.revealStructure=true; $('mysteryMask').hidden=true; }
+}
+
+function submitMystery(){
+  if(!state.selectedFamily || !state.selectedCarbon || !state.selectedProperty){
+    $('mysteryFeedback').textContent='물질군, 탄소 수, 성질 예측을 모두 선택한 뒤 제출하세요.'; return;
+  }
+  const {f,c}=state.mystery, m=data[f][c];
+  reveal('structure');
+  reveal('formula');
+  reveal('condensed');
+  document.querySelector('.mysteryCard').classList.add('solved');
+  renderStructure($('solvedModel'),m,f,c,{showH:true});
+  $('solvedReview').hidden=false;
+  const groups=[['familyAnswer',state.selectedFamily,f],['carbonAnswer',state.selectedCarbon,c],['propertyAnswer',state.selectedProperty,f]];
+  groups.forEach(([id,selected,correct])=>[...$(id).children].forEach(btn=>{
+    btn.classList.remove('choicePending','correct','wrong');
+    if(String(btn.dataset.value)===String(selected)) btn.classList.add(String(selected)===String(correct)?'correct':'wrong');
+  }));
+  const force={
+    alcohol:'알코올 분자 사이에는 O-H에 의한 수소 결합이 작용한다.',
+    aldehyde:'극성 C=O 때문에 분자 사이에 쌍극자-쌍극자 힘이 작용한다. O-H가 없으므로 알데하이드 분자끼리는 수소 결합을 형성하지 않는다.',
+    acid:'카복실기의 C=O와 O-H는 강한 수소 결합을 만들며, 카복실산 분자 두 개가 이합체를 형성할 수 있어 끓는점이 높다.'
+  };
+  const waterInteraction={
+    alcohol:'-OH가 물과 수소 결합의 주개와 받개로 상호작용한다.',
+    aldehyde:'C=O의 산소가 물과 수소 결합의 받개로 상호작용하지만, 알데하이드에는 수소 결합을 제공하는 O-H가 없다.',
+    acid:'-COOH가 물과 수소 결합하고 일부 이온화하므로, 탄소 사슬이 짧을 때 물과 잘 섞인다.'
+  };
+  const reactionExplanation=mysteryEvidence(f,c,m).find(e=>e.key==='oxidation').text;
+  const allCorrect=state.selectedFamily===f && state.selectedCarbon===c && state.selectedProperty===f;
+  $('mysteryFeedback').innerHTML=`${allCorrect?'🎉 <b>추론 성공!</b>':'🔎 <b>해설을 바탕으로 다시 연결해봅시다.</b>'} 정답은 <b>${m.name} (${m.formulaHtml})</b>입니다. 아래에 전체 구조가 공개되었습니다.<br><br><b>작용기:</b> ${families[f].group}이므로 ${familyLabel(f)}입니다.<br><b>대표 반응성:</b> ${reactionExplanation}<br><b>탄소 사슬:</b> 탄소 ${c}개이며, 사슬이 길수록 분산력이 커져 끓는점이 높아지는 방향으로 작용합니다.<br><b>분자 간 힘:</b> ${force[f]}<br><b>물과의 상호작용:</b> ${waterInteraction[f]} 그러나 같은 작용기 계열에서는 비극성 탄소 사슬이 길어질수록 물에 대한 용해도가 대체로 감소합니다. 이 물질의 물 용해도는 “${m.sol}”, 끓는점은 약 ${bpLabel(m.bp)}입니다.${m.special?`<br><br><b style="color:#c2410c;">예외 포인트:</b> ${m.special}`:''}`;
+}
+
+const lifeItems = [
+  {id:'ethanol', title:'소독용 에탄올', desc:'시성식: CH₃CH₂OH<br>손 소독제 및 알코올 램프 성분', family:'alcohol'},
+  {id:'methanol', title:'공업용 메탄올', desc:'시성식: CH₃OH<br>산업용 가연성 연료 및 유기 용매', family:'alcohol'},
+  {id:'formalin', title:'포르말린 액체', desc:'시성식: HCHO<br>생체 조직 표본의 방부제 가스 성분', family:'aldehyde'},
+  {id:'acetaldehyde', title:'숙취 유발 물질', desc:'시성식: CH₃CHO<br>음주 후 아세트알데하이드 축적 성분', family:'aldehyde'},
+  {id:'vinegar', title:'양조 식초', desc:'시성식: CH₃COOH<br>새콤한 신맛을 내는 3~5% 수용액', family:'acid'},
+  {id:'formic', title:'메탄산(포름산)', desc:'시성식: HCOOH<br>개미의 독샘에도 포함되며 환원성을 보일 수 있는 카복실산', family:'acid'}
+];
+
+function renderLife(){
+  placed={};
+  $('itemBank').innerHTML='';
+  lifeItems.forEach(item=>$('itemBank').appendChild(lifeCard(item)));
+  const dg=$('dropGrid'); dg.innerHTML='';
+  Object.keys(families).forEach(f=>{
+    const z=document.createElement('div'); z.className='dropZone'; z.dataset.family=f; z.innerHTML=`<h3>${families[f].label} 보관함 <span class="small">${families[f].group}</span></h3>`;
+    z.addEventListener('dragover',e=>{e.preventDefault(); z.classList.add('over')});
+    z.addEventListener('dragleave',()=>z.classList.remove('over'));
+    z.addEventListener('drop',e=>{e.preventDefault(); z.classList.remove('over'); const id=e.dataTransfer.getData('text/plain'); placeItem(id,f);});
+    dg.appendChild(z);
+  });
+  $('lifeResult').textContent = '카드를 드래그하여 알맞은 작용기 계열 보관함에 분류해 보세요.';
+}
+
+function lifeCard(item){
+  const d=document.createElement('div'); d.className='lifeItem'; d.draggable=true; d.dataset.id=item.id; d.innerHTML=`<strong>${item.title}</strong><span>${item.desc}</span>`; d.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',item.id)); return d;
+}
+function placeItem(id,f){ placed[id]=f; renderPlaced(); }
+
+function renderPlaced(){
+  document.querySelectorAll('.dropZone').forEach(z=>{
+    [...z.querySelectorAll('.placed')].forEach(p=>p.remove());
+    const f=z.dataset.family;
+    Object.keys(placed).filter(id=>placed[id]===f).forEach(id=>{
+      const item=lifeItems.find(x=>x.id===id); const p=document.createElement('div'); p.className='placed'; p.innerHTML=`<span>${item.title}</span><button aria-label="되돌리기">×</button>`; p.querySelector('button').onclick=()=>{delete placed[id]; renderPlaced();}; z.appendChild(p);
+    });
+  });
+}
+
+function checkLife(){
+  let correct=0; lifeItems.forEach(item=>{if(placed[item.id]===item.family) correct++;});
+  $('lifeResult').innerHTML = `📊 채점 결과: 총 ${lifeItems.length}개의 카드 중 <b>${correct}개</b>의 일상 속 화합물을 정확히 분류했습니다.`;
+}
+
+function initTabs(){
+  document.querySelectorAll('.tabBtn').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tabBtn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active')); $(btn.dataset.tab).classList.add('active');
+  }));
+}
+
+function renderAll(){
+  renderButtons(); 
+  renderMain(); 
+}
+
+$('showH').addEventListener('change',()=>renderMain());
+$('showVsepr').addEventListener('change',()=>renderMain());
+$('showPropertyCard').addEventListener('click',()=>togglePropertySheet());
+$('modelWrap').addEventListener('click',()=>togglePropertySheet(true));
+$('modelWrap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault(); togglePropertySheet(true);}});
+$('newMystery').addEventListener('click',randomMystery);
+$('revealFormula').addEventListener('click',()=>reveal('formula'));
+$('revealCondensed').addEventListener('click',()=>reveal('condensed'));
+$('revealStructure').addEventListener('click',()=>reveal('structure'));
+$('submitMystery').addEventListener('click',submitMystery);
+$('resetLife').addEventListener('click',renderLife);
+$('checkLife').addEventListener('click',checkLife);
+$('checkStatements')?.addEventListener('click',checkStatements);
+$('resetStatements')?.addEventListener('click',resetStatements);
+bindTrendAnswerButtons();
+$('checkTrendSentence').addEventListener('click',checkTrendSentence);
+$('showSameFamilyTrend').addEventListener('click',()=>{
+  const panel=$('sameFamilyTrend'); panel.hidden=!panel.hidden;
+  $('showSameFamilyTrend').textContent=panel.hidden?'경향 해석 보기':'경향 해석 닫기';
+});
+$('showSameCarbonTrend').addEventListener('click',()=>{
+  const panel=$('sameCarbonTrend'); panel.hidden=!panel.hidden;
+  $('showSameCarbonTrend').textContent=panel.hidden?'작용기 비교 해석 보기':'작용기 비교 해석 닫기';
+});
+
+initTabs(); 
+renderAll(); 
+renderCompare(); 
+randomMystery(); 
+renderLife();
+</script>
+</body>
+</html>
